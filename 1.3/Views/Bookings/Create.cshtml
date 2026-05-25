@@ -1,0 +1,79 @@
+﻿@model CinemaApp.Models.Booking
+
+@{
+    ViewData["Title"] = "Бронювання квитків";
+}
+
+<h2>Нове бронювання квитка</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label class="control-label" style="font-weight: bold;">Оберіть глядача:</label>
+                <select asp-for="UserId" class="form-control" asp-items="@(ViewData["UserId"] as SelectList)">
+                    <option value="">-- Оберіть користувача --</option>
+                </select>
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label" style="font-weight: bold;">Оберіть сеанс:</label>
+                <select asp-for="SessionId" class="form-control" asp-items="@(ViewData["SessionId"] as SelectList)" id="sessionSelect">
+                    <option value="">-- Оберіть фільм та час --</option>
+                </select>
+                <span asp-validation-for="SessionId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label" style="font-weight: bold;">Оберіть ряд та місце:</label>
+                <select asp-for="SeatId" class="form-control" asp-items="@(ViewData["SeatId"] as SelectList)" id="seatSelect">
+                    <option value="">-- Спочатку оберіть сеанс --</option>
+                </select>
+                <span asp-validation-for="SeatId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Підтвердити бронювання" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Назад до журналу</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.getElementById('sessionSelect').addEventListener('change', function () {
+            var selectedSessionText = this.options[this.selectedIndex].text;
+            var seatSelect = document.getElementById('seatSelect');
+
+            if (!this.value) {
+                seatSelect.selectedIndex = 0;
+                return;
+            }
+
+            var parts = selectedSessionText.split('|');
+            if (parts.length > 1) {
+                var hallName = parts[1].trim();
+
+                for (var i = 0; i < seatSelect.options.length; i++) {
+                    var option = seatSelect.options[i];
+                    if (option.value === "") continue;
+
+                    if (option.text.includes(hallName)) {
+                        option.style.display = 'block';
+                    } else {
+                        option.style.display = 'none';
+                    }
+                }
+            }
+        });
+    </script>
+}

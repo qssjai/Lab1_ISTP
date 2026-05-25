@@ -1,0 +1,36 @@
+@model CinemaApp.Models.Seat
+
+@{
+    ViewData["Title"] = "Генерація місць залу";
+}
+
+<h2>Генерація сітки місць для залу</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Оберіть зал кінотеатру</label>
+                <select name="hallId" class="form-control" asp-items="@(ViewData["HallId"] as SelectList)"></select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Загальна кількість місць у залі</label>
+                <input name="totalSeats" type="number" class="form-control" min="1" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Кількість рядів</label>
+                <input name="totalRows" type="number" class="form-control" min="1" required />
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Згенерувати місця" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Назад до списку</a>
+            </div>
+        </form>
+    </div>
+</div>
